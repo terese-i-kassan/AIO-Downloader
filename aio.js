@@ -64,15 +64,250 @@ function getDownloadUrl(source) {
 }
 
 // ======================================================
+// RESOLVE A SOURCE TO A DOWNLOAD URL
+//   type "direct": fetched as-is
+//   type "proxy":  fetched through the proxy (CORS workaround)
+//   type "github": latest release asset matching the "asset" regex,
+//                  looked up via the GitHub API and fetched through the
+//                  proxy. Optional "fallback" = pinned URL used if the
+//                  lookup fails (e.g. API rate limit).
+// ======================================================
+function proxify(url) {
+  return `https://proxy.caver1k.net/?url=${encodeURIComponent(url)}`;
+}
+
+async function resolveSource(item) {
+  if (item.type === "github") {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${item.repo}/releases/latest`);
+      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+      const release = await res.json();
+      const re = new RegExp(item.asset);
+      const asset = (release.assets || []).find(a => re.test(a.name));
+      if (!asset) throw new Error(`no asset matching ${item.asset}`);
+      return { rawUrl: asset.browser_download_url, downloadUrl: proxify(asset.browser_download_url) };
+    } catch (err) {
+      if (!item.fallback) throw err;
+      log(`  Could not look up latest ${item.repo} (${err.message}), using pinned version.`);
+      return { rawUrl: item.fallback, downloadUrl: proxify(item.fallback) };
+    }
+  }
+
+  const rawUrl = item[selectedExtras.os] || item.url;
+  return {
+    rawUrl,
+    downloadUrl: item.type === "proxy" ? proxify(rawUrl) : rawUrl
+  };
+}
+
+// ======================================================
+// OPTIONAL PER-SOURCE "include" / "map" (used by the 3DS AIO)
+//   include: only keep these paths (exact file, or "folder/" prefix)
+//   map:     move paths ("file" -> "new/file", or "folder/" -> "new/")
+// Returns the final path, or null to skip the file.
+// ======================================================
+function mapPath(path, src) {
+  if (src.include && !src.include.some(p => p.endsWith("/") ? path.startsWith(p) : path === p)) {
+    return null;
+  }
+  if (src.map) {
+    for (const [from, to] of Object.entries(src.map)) {
+      if (from.endsWith("/")) {
+        if (path.startsWith(from)) return to + path.slice(from.length);
+      } else if (path === from) {
+        return to;
+      }
+    }
+  }
+  return path;
+}
+
+// ======================================================
 // ZIP OR RAW FILE DETECTOR
 // ======================================================
 async function tryLoadZipOrReturnRaw(arrayBuffer) {
+  // .7z archives (e.g. TWiLight Menu++) are unpacked with 7-Zip compiled to
+  // WebAssembly and then handled exactly like a zip.
+  if (isSevenZip(arrayBuffer)) {
+    const zip = await loadSevenZip(arrayBuffer);
+    return { isZip: true, zip };
+  }
+
+  // .tar.gz / .tgz / .tar are unpacked natively (no library). Anything that is
+  // gzip but not a tar (e.g. a lone .nds.gz) falls through unchanged.
+  const tar = await tryLoadTar(arrayBuffer);
+  if (tar) return { isZip: true, zip: tar };
+
   try {
     const zip = await JSZip.loadAsync(arrayBuffer);
     return { isZip: true, zip };
   } catch {
     return { isZip: false, raw: arrayBuffer };
   }
+}
+
+// ======================================================
+// TAR / TAR.GZ SUPPORT (native: DecompressionStream + a small tar reader)
+// Handles ustar, GNU long names and pax "path" headers. Returns a
+// JSZip-shaped object so include/map/filter work exactly as for zips.
+// ======================================================
+function isGzip(arrayBuffer) {
+  if (arrayBuffer.byteLength < 3) return false;
+  const h = new Uint8Array(arrayBuffer, 0, 2);
+  return h[0] === 0x1F && h[1] === 0x8B;
+}
+
+async function gunzip(arrayBuffer) {
+  const stream = new Blob([arrayBuffer]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return await new Response(stream).arrayBuffer();
+}
+
+// A real tar header block has a checksum that matches its own bytes.
+function isTarHeader(bytes, off) {
+  if (bytes.length < off + 512) return false;
+  let sum = 0;
+  for (let i = 0; i < 512; i++) {
+    sum += (i >= 148 && i < 156) ? 32 : bytes[off + i];
+  }
+  let field = "";
+  for (let i = 148; i < 156; i++) {
+    const c = bytes[off + i];
+    if (c === 0 || c === 32) { if (field) break; else continue; }
+    field += String.fromCharCode(c);
+  }
+  return /^[0-7]+$/.test(field) && parseInt(field, 8) === sum;
+}
+
+async function tryLoadTar(arrayBuffer) {
+  let buf = arrayBuffer;
+  if (isGzip(buf)) {
+    try {
+      buf = await gunzip(buf);
+    } catch {
+      return null;
+    }
+  }
+  if (!isTarHeader(new Uint8Array(buf), 0)) return null;
+  log("  Unpacking .tar archive...");
+  return parseTar(buf);
+}
+
+function parseTar(buf) {
+  const bytes = new Uint8Array(buf);
+  const decoder = new TextDecoder();
+  const cstr = (start, end) => {
+    let e = start;
+    while (e < end && bytes[e] !== 0) e++;
+    return decoder.decode(bytes.subarray(start, e));
+  };
+
+  const files = {};
+  let longName = null;   // GNU 'L' record
+  let paxPath = null;    // pax 'x' record
+  let off = 0;
+
+  while (off + 512 <= bytes.length) {
+    if (!isTarHeader(bytes, off)) break;   // end-of-archive zero blocks, or junk
+
+    const size = parseInt(cstr(off + 124, off + 136).trim() || "0", 8);
+    const type = String.fromCharCode(bytes[off + 156] || 48);
+    const dataStart = off + 512;
+    const dataEnd = dataStart + size;
+
+    if (type === "L") {
+      longName = cstr(dataStart, dataEnd);
+    } else if (type === "x") {
+      // pax records look like "<len> key=value\n"; <len> counts BYTES (UTF-8),
+      // so this must walk the raw bytes, not a decoded string
+      let pos = dataStart;
+      while (pos < dataEnd) {
+        let sp = pos;
+        while (sp < dataEnd && bytes[sp] !== 32) sp++;
+        const len = parseInt(decoder.decode(bytes.subarray(pos, sp)), 10);
+        if (!len) break;
+        const record = decoder.decode(bytes.subarray(sp + 1, pos + len - 1));
+        if (record.startsWith("path=")) paxPath = record.slice(5);
+        pos += len;
+      }
+    } else if (type !== "g") {
+      let name = cstr(off, off + 100);
+      if (cstr(off + 257, off + 262) === "ustar") {
+        const prefix = cstr(off + 345, off + 500);
+        if (prefix) name = prefix + "/" + name;
+      }
+      let path = (longName ?? paxPath ?? name).replace(/^(\.\/)+/, "").replace(/^\/+/, "");
+      longName = null;
+      paxPath = null;
+
+      // regular files only ("0", NUL, or "7"); skip dirs, links, devices
+      if ((type === "0" || type === "7") && path && !path.endsWith("/")) {
+        files[path] = {
+          dir: false,
+          async: async () => buf.slice(dataStart, dataEnd)
+        };
+      }
+    }
+
+    off = dataStart + Math.ceil(size / 512) * 512;
+  }
+
+  return { files };
+}
+
+// ======================================================
+// 7Z SUPPORT (7z-wasm, loaded from a CDN only when needed)
+// ======================================================
+const SEVENZIP_BASE = "https://cdn.jsdelivr.net/npm/7z-wasm@1.2.0/";
+let sevenZipModule = null;
+
+function isSevenZip(arrayBuffer) {
+  const sig = [0x37, 0x7A, 0xBC, 0xAF, 0x27, 0x1C];
+  if (arrayBuffer.byteLength < sig.length) return false;
+  const head = new Uint8Array(arrayBuffer, 0, sig.length);
+  return sig.every((b, i) => head[i] === b);
+}
+
+async function loadSevenZip(arrayBuffer) {
+  log("  Unpacking .7z archive (this can take a moment)...");
+
+  if (!sevenZipModule) {
+    sevenZipModule = await import(SEVENZIP_BASE + "7zz.es6.js");
+  }
+  const sevenZip = await sevenZipModule.default({
+    locateFile: name => SEVENZIP_BASE + name
+  });
+
+  const FS = sevenZip.FS;
+  FS.writeFile("archive.7z", new Uint8Array(arrayBuffer));
+  FS.mkdir("out");
+
+  const code = sevenZip.callMain(["x", "archive.7z", "-oout", "-y"]);
+  if (code) throw new Error(`7z extraction failed (exit code ${code})`);
+  FS.unlink("archive.7z");
+
+  // Present the result like a JSZip object: { files: { path: {dir, async()} } }
+  const files = {};
+  const walk = (dir, prefix) => {
+    for (const name of FS.readdir(dir)) {
+      if (name === "." || name === "..") continue;
+      const full = `${dir}/${name}`;
+      const rel = prefix + name;
+      if (FS.isDir(FS.stat(full).mode)) {
+        walk(full, rel + "/");
+      } else {
+        files[rel] = {
+          dir: false,
+          async: async () => {
+            const bytes = FS.readFile(full);
+            return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+          }
+        };
+      }
+    }
+  };
+  walk("out", "");
+
+  return { files };
 }
 
 // ======================================================
@@ -168,10 +403,14 @@ function createExtraItem(item, category) {
   const group = document.createElement("div");
   group.className = "extra-select-group";
 
-  const modes = [
-    { key: "merge", label: "Merge" },
-    { key: "separate", label: "Separate" }
-  ];
+  // "separateOnly": true in sources.json removes the Merge button, for items
+  // that would clash with files in the main bundle (e.g. DSi DumpTool vs TWiLight)
+  const modes = item.separateOnly
+    ? [{ key: "separate", label: "Separate" }]
+    : [
+        { key: "merge", label: "Merge" },
+        { key: "separate", label: "Separate" }
+      ];
 
   let current = selectedExtras[category][item.filename] || null;
 
@@ -257,12 +496,14 @@ async function buildBundle() {
   // MAIN SOURCES
   for (const src of sources) {
     log(`Downloading ${src.filename}...`);
-    let data = await downloadDirect(getDownloadUrl(src));
+    const { rawUrl, downloadUrl } = await resolveSource(src);
+    let data = await downloadDirect(downloadUrl);
 
     const parsed = await tryLoadZipOrReturnRaw(data);
 
     if (!parsed.isZip) {
-      const finalName = getFinalFilename(src.filename, src.url);
+      // "path" lets a source place a single file at an exact location
+      const finalName = src.path || getFinalFilename(src.filename, rawUrl);
       finalZip.file(finalName, parsed.raw);
       continue;
     }
@@ -275,8 +516,11 @@ async function buildBundle() {
       if (filters.folders.some(folder => path.startsWith(folder + "/"))) continue;
       if (filters.files.includes(path)) continue;
 
+      const finalPath = mapPath(path, src);
+      if (finalPath === null) continue;
+
       const fileData = await file.async("arraybuffer");
-      finalZip.file(path, fileData);
+      finalZip.file(finalPath, fileData);
     }
   }
 
@@ -289,19 +533,17 @@ async function buildBundle() {
 
       const item = findExtraByFilename(filename);
       if (!item) continue;
+      if (item.separateOnly) continue; // safety net: never merge these
 
       log(`Extras: Downloading ${filename}...`);
 
-      const rawUrl = item[selectedExtras.os] || item.url;
-      const url = item.type === "proxy"
-        ? `https://proxy.caver1k.net/?url=${encodeURIComponent(rawUrl)}`
-        : rawUrl;
+      const { rawUrl, downloadUrl } = await resolveSource(item);
 
-      const data = await downloadDirect(url);
+      const data = await downloadDirect(downloadUrl);
       const parsed = await tryLoadZipOrReturnRaw(data);
 
       if (!parsed.isZip) {
-        const finalName = getFinalFilename(filename, rawUrl);
+        const finalName = item.path || getFinalFilename(filename, rawUrl);
         finalZip.file(finalName, parsed.raw);
         continue;
       }
@@ -310,8 +552,11 @@ async function buildBundle() {
 
       for (const [path, file] of Object.entries(zipContent.files)) {
         if (!file.dir) {
+          const finalPath = mapPath(path, item);
+          if (finalPath === null) continue;
+
           const fileData = await file.async("arraybuffer");
-          finalZip.file(path, fileData);
+          finalZip.file(finalPath, fileData);
         }
       }
     }
@@ -353,16 +598,13 @@ async function buildExtrasBundle() {
 
       log(`Extras ZIP: Downloading ${filename} seperatly...`);
 
-      const rawUrl = item[selectedExtras.os] || item.url;
-      const url = item.type === "proxy"
-        ? `https://proxy.caver1k.net/?url=${encodeURIComponent(rawUrl)}`
-        : rawUrl;
+      const { rawUrl, downloadUrl } = await resolveSource(item);
 
-      const data = await downloadDirect(url);
+      const data = await downloadDirect(downloadUrl);
       const parsed = await tryLoadZipOrReturnRaw(data);
 
       if (!parsed.isZip) {
-        const finalName = getFinalFilename(filename, rawUrl);
+        const finalName = item.path || getFinalFilename(filename, rawUrl);
         extrasZip.file(finalName, parsed.raw);
         continue;
       }
@@ -375,8 +617,11 @@ async function buildExtrasBundle() {
         if (filters.folders.some(folder => path.startsWith(folder + "/"))) continue;
         if (filters.files.includes(path)) continue;
 
+        const finalPath = mapPath(path, item);
+        if (finalPath === null) continue;
+
         const fileData = await file.async("arraybuffer");
-        extrasZip.file(path, fileData);
+        extrasZip.file(finalPath, fileData);
       }
     }
   }

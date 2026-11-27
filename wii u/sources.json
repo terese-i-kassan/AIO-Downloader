@@ -36,6 +36,21 @@
         "filename": "WUP Installer GX2"
       },
       {
+	"type": "proxy",
+	"filename": "Tiramisu (For Legacy Homebrew)",
+	"url": "https://github.com/wiiu-env/Tiramisu/releases/download/v0.1.4/environmentloader-ba9c126+wiiu-nanddumper-payload-5c5ec09+fw_img_loader-c2da326+payloadloaderinstaller-ec7176d+tiramisu-f1b479d.zip"
+      },
+      {
+	"type":  "direct",
+	"filename": "EnvSwap (If Dual Boot Tiramisu)",
+	"url": "https://wiiu.cdn.fortheusers.org/zips/EnvSwap.zip"
+      },
+      {
+	"type": "direct",
+	"filename": "Wafel Installer (ISFSHax)",
+	"url": "https://wiiu.cdn.fortheusers.org/zips/WafelInstaller.zip"
+      },
+      {
         "type": "direct",
         "filename": "Wii U Account Swap",
         "url": "https://wiiu.cdn.fortheusers.org/zips/Wii-U-Account-Swap.zip"
@@ -60,7 +75,13 @@
         "filename": "Wii U Screenshot Manager",
         "url": "https://wiiu.cdn.fortheusers.org/zips/WiiUScreenshotManager.zip"
       },
-            {
+      {
+	"type": "proxy",
+	"filename": "NUSspli",
+	"url": "https://github.com/V10lator/NUSspli/releases/download/v1.159/NUSspli-1.159-Aroma.zip",
+	"path": "wiiu/apps/NUSspli.wuhb"
+      },
+      {
         "type": "direct",
         "filename": "WUDD",
         "url": "https://wiiu.cdn.fortheusers.org/zips/wudd.zip"
@@ -69,6 +90,26 @@
         "type": "direct",
         "filename": "Wii U Reboot",
         "url": "https://wiiu.cdn.fortheusers.org/zips/WiiUReboot.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Compact Installer (vWii Homebrew)",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/CompatTitleInstaller.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Plugin: Enhanced vWii",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/evWii.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Plugin: Rose Patcher (Tvii Revival)",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/RosePatcher.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Plugin: System Font Replacer",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/SystemFontReplacer.zip"
       },
       {
         "type": "direct",

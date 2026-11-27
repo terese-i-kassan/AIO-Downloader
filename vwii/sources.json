@@ -39,6 +39,11 @@
     },
     {
       "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/Patched_IOS80_Installer_for_vWii/Patched_IOS80_Installer_for_vWii.zip",
+      "filename": "Patched IOS80 Installer"
+    },
+    {
+      "type": "direct",
       "url": "https://hbb1.oscwii.org/api/contents/priiloader/priiloader.zip",
       "filename": "Priiloader Installer"
     },
@@ -66,6 +71,11 @@
         "url": "https://hbb1.oscwii.org/api/contents/FTPii/FTPii.zip"
       },
       {
+	"type": "direct",
+	"filename": "Riivolution",
+	"url": "https://hbb1.oscwii.org/api/contents/riivolution/riivolution.zip"
+      },
+      {
         "type": "direct",
         "filename": "SysCheck ModMii Edition",
         "url": "https://hbb1.oscwii.org/api/contents/SysCheckME/SysCheckME.zip"
@@ -88,6 +98,18 @@
         "type": "direct",
         "filename": "guiformat",
         "windows": "https://content.caver1k.net/Scott/guiformat.exe"
+      },
+      {
+	"type": "proxy",
+	"filename": "WiiLink",
+	"windows": "https://github.com/WiiLink24/WiiLink-Patcher-GUI/releases/download/v1.5.3/WiiLinkPatcherGUI-Windows-onefile-x64.exe",
+	"linux": "https://github.com/WiiLink24/WiiLink-Patcher-GUI/releases/download/v1.5.3/WiiLinkPatcherGUI-Linux-x64.tar.gz",
+	"mac": "https://github.com/WiiLink24/WiiLink-Patcher-GUI/releases/download/v1.5.3/WiiLinkPatcherGUI-macOS-arm64.tar.gz"
+      },
+      {	
+	"type": "proxy",
+	"filename": "WiiGSC (Custom Game Wads)",
+	"windows": "https://github.com/modmii/WiiGSC/releases/download/1.1/WiiGSC.zip"
       }
     ]
   }
