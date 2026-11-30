@@ -76,9 +76,9 @@
         "url": "https://hbb1.oscwii.org/api/contents/FTPii/FTPii.zip"
       },
       {
-	"type": "direct",
-	"filename": "Riivolution",
-	"url": "https://hbb1.oscwii.org/api/contents/riivolution/riivolution.zip"
+	    "type": "direct",
+	    "filename": "Riivolution",
+		"url": "https://hbb1.oscwii.org/api/contents/riivolution/riivolution.zip"
       },
       {
         "type": "direct",
