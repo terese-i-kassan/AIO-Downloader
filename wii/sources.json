@@ -55,6 +55,11 @@
         "filename": "SaveGame Manager GX",
         "url": "https://hbb1.oscwii.org/api/contents/SaveGame_Manager_GX/SaveGame_Manager_GX.zip"
       },
+	  {
+	    "type": "direct",
+		"filename": "CSM-Installer",
+		"url": "https://hbb1.oscwii.org/api/contents/csm-installer/csm-installer.zip"
+	  },
       {
         "type": "direct",
         "filename": "FTPii",
