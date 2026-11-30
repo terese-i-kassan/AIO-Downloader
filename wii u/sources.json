@@ -76,10 +76,10 @@
         "url": "https://wiiu.cdn.fortheusers.org/zips/WiiUScreenshotManager.zip"
       },
       {
-	"type": "proxy",
-	"filename": "NUSspli",
-	"url": "https://github.com/V10lator/NUSspli/releases/download/v1.159/NUSspli-1.159-Aroma.zip",
-	"path": "wiiu/apps/NUSspli.wuhb"
+	    "type": "proxy",
+        "filename": "NUSspli",
+  		"url": "https://github.com/V10lator/NUSspli/releases/download/v1.159/NUSspli-1.159-Aroma.zip",
+ 		"map": { "NUSspli.wuhb": "wiiu/apps/NUSspli.wuhb" }
       },
       {
         "type": "direct",
