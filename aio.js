@@ -73,6 +73,9 @@ function getDownloadUrl(source) {
 //                  lookup fails (e.g. API rate limit).
 // ======================================================
 function proxify(url) {
+  // The desktop app (Electron) can download from any site directly, so it
+  // skips the CORS proxy. In a normal browser this flag is undefined.
+  if (window.AIO_DESKTOP) return url;
   return `https://proxy.caver1k.net/?url=${encodeURIComponent(url)}`;
 }
 
@@ -110,16 +113,25 @@ function mapPath(path, src) {
   if (src.include && !src.include.some(p => p.endsWith("/") ? path.startsWith(p) : path === p)) {
     return null;
   }
+  let result = path;
   if (src.map) {
     for (const [from, to] of Object.entries(src.map)) {
       if (from.endsWith("/")) {
-        if (path.startsWith(from)) return to + path.slice(from.length);
+        if (path.startsWith(from)) { result = to + path.slice(from.length); break; }
       } else if (path === from) {
-        return to;
+        result = to;
+        break;
       }
     }
   }
-  return path;
+  return withFolder(result, src);
+}
+
+// Optional "folder": puts everything from this source inside its own folder
+// of the zip (e.g. "folder": "UWUVCI"). Applied after include/map/path.
+function withFolder(path, src) {
+  if (!src.folder) return path;
+  return src.folder.replace(/^\/+|\/+$/g, "") + "/" + path;
 }
 
 // ======================================================
@@ -503,7 +515,7 @@ async function buildBundle() {
 
     if (!parsed.isZip) {
       // "path" lets a source place a single file at an exact location
-      const finalName = src.path || getFinalFilename(src.filename, rawUrl);
+      const finalName = withFolder(src.path || getFinalFilename(src.filename, rawUrl), src);
       finalZip.file(finalName, parsed.raw);
       continue;
     }
@@ -543,7 +555,7 @@ async function buildBundle() {
       const parsed = await tryLoadZipOrReturnRaw(data);
 
       if (!parsed.isZip) {
-        const finalName = item.path || getFinalFilename(filename, rawUrl);
+        const finalName = withFolder(item.path || getFinalFilename(filename, rawUrl), item);
         finalZip.file(finalName, parsed.raw);
         continue;
       }
@@ -604,7 +616,7 @@ async function buildExtrasBundle() {
       const parsed = await tryLoadZipOrReturnRaw(data);
 
       if (!parsed.isZip) {
-        const finalName = item.path || getFinalFilename(filename, rawUrl);
+        const finalName = withFolder(item.path || getFinalFilename(filename, rawUrl), item);
         extrasZip.file(finalName, parsed.raw);
         continue;
       }

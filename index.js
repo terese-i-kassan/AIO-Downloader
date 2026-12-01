@@ -13,7 +13,7 @@ async function loadFolders() {
       div.textContent = folder;
 
       div.onclick = () => {
-        window.location.href = `https://aio.caver1k.net/${folder}`;
+        window.location.href = `${encodeURIComponent(folder)}/`;
       };
 
       container.appendChild(div);
