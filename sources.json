@@ -1,0 +1,160 @@
+{
+  "bundleName": "Switch Modding Bundle",
+  "extrasName": "Switch Extras Bundle",
+  "sources": [
+    {
+      "type": "github",
+      "filename": "Atmosphere",
+      "repo": "Atmosphere-NX/Atmosphere",
+      "asset": "^atmosphere-.*\\.zip$",
+       "fallback": "https://github.com/Atmosphere-NX/Atmosphere/releases/download/1.12.2/atmosphere-1.12.2-master-4e3f37038+hbl-2.4.5+hbmenu-3.6.1.zip"
+    },
+    {
+      "type": "github",
+      "filename": "Hekate",
+      "repo": "CTCaer/hekate",
+      "asset": "^hekate_ctcaer_[\\d.]+_Nyx_[\\d.]+\\.zip$",
+      "fallback": "https://github.com/CTCaer/hekate/releases/download/v6.5.5/hekate_ctcaer_6.5.5_Nyx_1.9.5.zip"
+    },
+    {
+      "type": "proxy",
+      "filename": "Fusee",
+      "url": "https://github.com/Atmosphere-NX/Atmosphere/releases/latest/download/fusee.bin",
+      "path": "bootloader/payloads/fusee.bin"
+    },
+    {
+      "type": "proxy",
+      "filename": "Bootlogos",
+      "url": "https://switch.hacks.guide/files/bootlogos.zip"
+    },
+    {
+      "type": "proxy",
+      "filename": "Hekate ipl",
+      "url": "https://switch.hacks.guide/files/emu/hekate_ipl.ini",
+      "path": "bootloader/hekate_ipl.ini"
+    },
+    {
+      "type": "proxy",
+      "filename": "DNS.MITM",
+      "url": "https://nintendohomebrew.com/assets/emummc.txt",
+      "path": "atmosphere/hosts/emummc.txt"
+    },
+    {
+      "type": "proxy",
+      "filename": "90DNS",
+      "url": "https://github.com/suchmememanyskill/switch-90dns-setter/releases/latest/download/switch-90dns-setter.nro",
+      "path": "switch/switch-90dns-setter.nro"
+    },
+    {
+      "type": "proxy",
+      "filename": "90DNS Tester",
+      "url": "https://github.com/meganukebmp/Switch_90DNS_tester/releases/latest/download/Switch_90DNS_tester.nro",
+      "path": "switch/Switch_90DNS_tester.nro"
+    },
+    {
+      "type": "proxy",
+      "filename": "Sigpatches",
+      "url": "https://gbatemp.net/download/sys-patch-sysmodule.40072/download"
+    },
+    {
+      "type": "proxy",
+      "filename": "nx-ovlloader",
+      "url": "https://github.com/DefenderOfHyrule/nx-ovlloader/releases/latest/download/nx-ovlloader.zip"
+    },
+    {
+      "type": "proxy",
+      "filename": "GoldLeaf",
+      "url": "https://github.com/XorTroll/Goldleaf/releases/latest/download/Goldleaf.nro",
+      "path": "switch/Goldleaf.nro"
+    },
+    {
+      "type": "proxy",
+      "filename": "Homebrew Store",
+      "url": "https://github.com/fortheusers/hb-appstore/releases/latest/download/appstore.nro",
+      "path": "switch/appstore.nro"
+    }
+  ],
+  "extras": {
+    "homebrew": [
+      {
+        "type": "proxy",
+        "filename": "Sphaira",
+        "url": "https://switch.cdn.fortheusers.org/zips/sphaira.zip"
+      },
+      {
+        "type": "proxy",
+        "filename": "FTPD",
+        "url": "https://github.com/mtheall/ftpd/releases/latest/download/ftpd.nro",
+        "path": "switch/ftpd.nro"
+      },
+      {
+        "type": "proxy",
+        "filename": "JKSV",
+        "url": "https://github.com/J-D-K/JKSV/releases/latest/download/JKSV.nro",
+        "path": "switch/JKSV.nro"
+      },
+      {
+	"type": "proxy",
+	"filename": "NX-DumpTool",
+	"url": "https://github.com/DarkMatterCore/nxdumptool/releases/latest/download/nxdumptool.nro",
+	"path": "switch/nxdumptool.nro"
+      },
+      {
+	"type": "proxy",
+	"filename": "NX Themes Installer",
+	"url": "https://github.com/exelix11/SwitchThemeInjector/releases/latest/download/NXThemesInstaller.nro",
+	"path": "switch/NXThemesInstaller.nro"
+      },
+      {
+	"type": "proxy",
+	"filename": "NX Shell",
+	"url": "https://github.com/DefenderOfHyrule/NX-Shell/releases/latest/download/NX-Shell.nro",
+	"path": "switch/NX-Shell.nro"
+      },
+      {
+	"type": "proxy",
+	"filename": "Tesla Menu",
+	"url": "https://github.com/DefenderOfHyrule/Tesla-Menu/releases/download/v1.2.0/ovlmenu.ovl",
+	"path": "switch/.overlays"
+      },
+      {
+	"type": "proxy",
+	"filename": "Simple Mod Manager",
+	"url": "https://github.com/DefenderOfHyrule/SimpleModManager/releases/download/v2.1.4/SimpleModManager.nro",
+	"path": "switch/SimpleModManager.nro"
+      },
+      {
+        "type": "proxy",
+        "filename": "EdiZon",
+        "url": "https://github.com/tomvita/EdiZon-SE/releases/latest/download/edizon.zip"
+      },
+      {
+        "type": "proxy",
+        "filename": "Mission Control",
+        "url": "https://switch.cdn.fortheusers.org/zips/MissionControl.zip"
+      },
+      {
+        "type": "proxy",
+        "filename": "Sys Con",
+        "url": "https://switch.cdn.fortheusers.org/zips/syscon1x2024.zip"
+      },
+      {
+        "type": "proxy",
+        "filename": "Checkpoint",
+        "url": "https://switch.cdn.fortheusers.org/zips/Checkpoint.zip"
+      }
+         ],
+    "pc": [
+      {
+        "type": "proxy",
+        "filename": "TegraRCM",
+        "windows": "https://github.com/eliboa/TegraRcmGUI/releases/download/2.6/TegraRcmGUI_v2.6_portable.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "guiformat",
+        "windows": "https://content.caver1k.net/Scott/guiformat.exe"
+      }
+    ]
+  }
+}
