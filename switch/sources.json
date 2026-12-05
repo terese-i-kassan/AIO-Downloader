@@ -35,9 +35,21 @@
     },
     {
       "type": "proxy",
-      "filename": "90DNS",
+      "filename": "DNS.MITM",
       "url": "https://nintendohomebrew.com/assets/emummc.txt",
       "path": "atmosphere/hosts/emummc.txt"
+    },
+    {
+      "type": "proxy",
+      "filename": "90DNS",
+      "url": "https://github.com/suchmememanyskill/switch-90dns-setter/releases/latest/download/switch-90dns-setter.nro",
+      "path": "switch/switch-90dns-setter.nro"
+    },
+    {
+      "type": "proxy",
+      "filename": "90DNS Tester",
+      "url": "https://github.com/meganukebmp/Switch_90DNS_tester/releases/latest/download/Switch_90DNS_tester.nro",
+      "path": "switch/Switch_90DNS_tester.nro"
     },
     {
       "type": "proxy",
