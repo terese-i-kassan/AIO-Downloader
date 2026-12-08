@@ -61,6 +61,12 @@
       "filename": "nx-ovlloader",
       "url": "https://github.com/DefenderOfHyrule/nx-ovlloader/releases/latest/download/nx-ovlloader.zip"
     },
+	{
+	  "type": "proxy",
+	  "filename": "Ultrahand Overlay",
+	  "url": "https://github.com/ppkantorski/Ultrahand-Overlay/releases/latest/download/ovlmenu.ovl",
+	  "path": "switch/.overlays/ovlmenu.ovl"
+	},
     {
       "type": "proxy",
       "filename": "GoldLeaf",
@@ -110,13 +116,7 @@
 	"filename": "NX Shell",
 	"url": "https://github.com/DefenderOfHyrule/NX-Shell/releases/latest/download/NX-Shell.nro",
 	"path": "switch/NX-Shell.nro"
-      },
-      {
-	"type": "proxy",
-	"filename": "Tesla Menu",
-	"url": "https://github.com/DefenderOfHyrule/Tesla-Menu/releases/download/v1.2.0/ovlmenu.ovl",
-	"path": "switch/.overlays"
-      },
+	  },
       {
 	"type": "proxy",
 	"filename": "Simple Mod Manager",
@@ -129,17 +129,22 @@
         "url": "https://github.com/tomvita/EdiZon-SE/releases/latest/download/edizon.zip"
       },
       {
-        "type": "proxy",
+        "type": "direct",
         "filename": "Mission Control",
         "url": "https://switch.cdn.fortheusers.org/zips/MissionControl.zip"
       },
       {
-        "type": "proxy",
+        "type": "direct",
         "filename": "Sys Con",
         "url": "https://switch.cdn.fortheusers.org/zips/syscon1x2024.zip"
       },
+	  {
+		"type": "direct",
+		"filename": "Sys Clk",
+		"url": "https://switch.cdn.fortheusers.org/zips/sys-clk.zip"
+	  },
       {
-        "type": "proxy",
+        "type": "direct",
         "filename": "Checkpoint",
         "url": "https://switch.cdn.fortheusers.org/zips/Checkpoint.zip"
       }
