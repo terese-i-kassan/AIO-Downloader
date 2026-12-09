@@ -1,0 +1,131 @@
+{
+  "bundleName": "Wii Modding Bundle",
+  "extrasName": "Wii Extras Bundle",
+  "sources": [
+    {
+      "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/usbloader_gx/usbloader_gx.zip",
+      "filename": "USB Loader GX"
+    },
+    {
+      "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/yawmme/yawmme.zip",
+      "filename": "YAWM ModMii Wad Manager"
+    },
+    {
+      "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/homebrew_browser/homebrew_browser.zip",
+      "filename": "Homebrew Browser"
+    },
+    {
+      "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/Nintendont/Nintendont.zip",
+      "filename": "Nintendont"
+    },
+    {
+      "type": "direct",
+      "url": "https://content.caver1k.net/Scott/forwarders/ulgx_wii.zip",
+      "filename": "USB Loader GX Forwarder"
+    },
+    {
+      "type": "direct",
+      "url": "https://content.caver1k.net/Scott/cIOS/wii.zip",
+      "filename": "d2x cIOS v11 beta3 wads"
+    },
+    {
+      "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/priiloader/priiloader.zip",
+      "filename": "Priiloader Installer"
+    },
+    {
+      "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/LoadPriiloader/LoadPriiloader.zip",
+      "filename": "Load Priiloader"
+    }
+  ],
+    "extras": {
+    "homebrew": [
+      {
+        "type": "direct",
+        "filename": "CleanRip",
+        "url": "https://hbb1.oscwii.org/api/contents/CleanRip/CleanRip.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "SaveGame Manager GX",
+        "url": "https://hbb1.oscwii.org/api/contents/SaveGame_Manager_GX/SaveGame_Manager_GX.zip"
+      },
+	  {
+	    "type": "direct",
+		"filename": "CSM-Installer",
+		"url": "https://hbb1.oscwii.org/api/contents/csm-installer/csm-installer.zip"
+	  },
+      {
+        "type": "direct",
+        "filename": "FTPii",
+        "url": "https://hbb1.oscwii.org/api/contents/FTPii/FTPii.zip"
+      },
+      {
+	"type": "direct",
+	"filename": "Riivolution",
+	"url": "https://hbb1.oscwii.org/api/contents/riivolution/riivolution.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "WiiLink Mail Patcher",
+        "url": "https://hbb1.oscwii.org/api/contents/Mail-Patcher/Mail-Patcher.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "AnyGlobe Changer",
+        "url": "https://hbb1.oscwii.org/api/contents/AnyGlobe_Changer/AnyGlobe_Changer.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "GameCube Memory Card Manager(GCMM)",
+        "url": "https://hbb1.oscwii.org/api/contents/gcmm/gcmm.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "SysCheck ModMii Edition",
+        "url": "https://hbb1.oscwii.org/api/contents/SysCheckME/SysCheckME.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "WiiXplorer SS",
+        "url": "https://hbb1.oscwii.org/api/contents/wiixplorer-ss/wiixplorer-ss.zip"
+      }
+    ],
+    "pc": [
+      {
+        "type": "proxy",
+        "filename": "Tiny Wii Backup Manager",
+        "windows": "https://twbm.caver1k.net/download/windows/latest",
+        "linux": "https://twbm.caver1k.net/download/linux/latest",
+        "mac": "https://twbm.caver1k.net/download/mac/latest"
+      },
+      {
+        "type": "direct",
+        "filename": "guiformat",
+        "windows": "https://content.caver1k.net/Scott/guiformat.exe"
+      },
+      {
+        "type": "proxy",
+        "filename": "CleanRip ISO dump to RVZ(batch script)",
+        "windows": "https://github.com/Caver1K/Split-ISO2RVZ/releases/download/1.1.1/Split_ISO2RVZ-NKit.bat"
+      },
+      {
+	"type": "proxy",
+	"filename": "WiiLink",
+	"windows": "https://github.com/WiiLink24/WiiLink-Patcher-GUI/releases/download/v1.5.3/WiiLinkPatcherGUI-Windows-onefile-x64.exe",
+	"linux": "https://github.com/WiiLink24/WiiLink-Patcher-GUI/releases/download/v1.5.3/WiiLinkPatcherGUI-Linux-x64.tar.gz",
+	"mac": "https://github.com/WiiLink24/WiiLink-Patcher-GUI/releases/download/v1.5.3/WiiLinkPatcherGUI-macOS-arm64.tar.gz"
+      },
+      {	
+	"type": "proxy",
+	"filename": "WiiGSC (Custom Game Wads)",
+	"windows": "https://github.com/modmii/WiiGSC/releases/download/1.1/WiiGSC.zip"
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "bundleName": "vWii test Modding Bundle",
+  "extrasName": "vWii test Extras Bundle",
+  "sources": [
+    {
+      "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/usbloader_gx/usbloader_gx.zip",
+      "filename": "USB Loader GX"
+    },
+    {
+      "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/yawmme/yawmme.zip",
+      "filename": "YAWM ModMii Wad Manager"
+    },
+    {
+      "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/homebrew_browser/homebrew_browser.zip",
+      "filename": "Homebrew Browser"
+    },
+    {
+      "type": "direct",
+      "url": "https://wiiu.cdn.fortheusers.org/zips/CompatTitleInstaller.zip",
+      "filename": "vWii Compat Installer"
+    },
+    {
+      "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/Nintendont/Nintendont.zip",
+      "filename": "Nintendont"
+    },
+    {
+      "type": "direct",
+      "url": "https://content.caver1k.net/Scott/forwarders/ulgx_vwii.zip",
+      "filename": "USB Loader GX Forwarder vWii"
+    },
+    {
+      "type": "direct",
+      "url": "https://content.caver1k.net/Scott/cIOS/vwii.zip",
+      "filename": "d2x cIOS v11 beta3 vWii wads"
+    },
+    {
+      "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/priiloader/priiloader.zip",
+      "filename": "Priiloader Installer"
+    },
+    {
+      "type": "direct",
+      "url": "https://wiiu.cdn.fortheusers.org/zips/evWii.zip",
+      "filename": "evWii"
+    },
+    {
+      "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/LoadPriiloader/LoadPriiloader.zip",
+      "filename": "Load Priiloader"
+    }
+  ],
+  "extras": {
+    "homebrew": [
+      {
+        "type": "direct",
+        "filename": "SaveGame Manager GX",
+        "url": "https://hbb1.oscwii.org/api/contents/SaveGame_Manager_GX/SaveGame_Manager_GX.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "SysCheck ModMii Edition",
+        "url": "https://hbb1.oscwii.org/api/contents/SysCheckME/SysCheckME.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "WiiXploer SS",
+        "url": "https://hbb1.oscwii.org/api/contents/wiixplorer-ss/wiixplorer-ss.zip"
+      }
+    ],
+    "pc": [
+      {
+        "type": "proxy",
+        "filename": "Tiny Wii Backup Manager",
+        "windows": "https://twbm.caver1k.net/download/windows/latest",
+        "linux": "https://twbm.caver1k.net/download/linux/latest",
+        "mac": "https://twbm.caver1k.net/download/mac/latest"
+      },
+      {
+        "type": "direct",
+        "filename": "guiformat",
+        "windows": "https://content.caver1k.net/Scott/guiformat.exe"
+      }
+    ]
+  }
+}

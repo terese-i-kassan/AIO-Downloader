@@ -1,0 +1,160 @@
+{
+  "bundleName": "Wii U Modding Bundle",
+  "extrasName": "Wii U Extras Bundle",
+  "sources": [
+    {
+      "type": "proxy",
+      "url": "https://aroma.foryour.cafe/api/download?packages=environmentloader,wiiu-nanddumper-payload,fw_img_loader",
+      "filename": "Aroma Payloads"
+    },
+    {
+      "type": "proxy",
+      "url": "https://aroma.foryour.cafe/api/download/base",
+      "filename": "Base Aroma"
+    },
+    {
+      "type": "proxy",
+      "url": "https://aroma.foryour.cafe/api/download?packages=bloopair,inkay,ftpiiu,sdcafiine,screenshotplugin,swipswapme,wiiload",
+      "filename": "Aroma Plugins"
+    },
+    {
+      "type": "direct",
+      "url": "https://content.caver1k.net/Scott/sigpatches.zip",
+      "filename": "Sigpatches"
+    },
+    {
+      "type": "direct",
+      "url": "https://wiiu.cdn.fortheusers.org/zips/appstore.zip",
+      "filename": "HB-Appstore"
+    }
+  ],
+    "extras": {
+    "homebrew": [
+      {
+        "type": "direct",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/wup_installer_gx2_wuhb.zip",
+        "filename": "WUP Installer GX2"
+      },
+      {
+	"type": "proxy",
+	"filename": "Tiramisu (For Legacy Homebrew)",
+	"url": "https://github.com/wiiu-env/Tiramisu/releases/download/v0.1.4/environmentloader-ba9c126+wiiu-nanddumper-payload-5c5ec09+fw_img_loader-c2da326+payloadloaderinstaller-ec7176d+tiramisu-f1b479d.zip"
+      },
+      {
+	"type":  "direct",
+	"filename": "EnvSwap (If Dual Boot Tiramisu)",
+	"url": "https://wiiu.cdn.fortheusers.org/zips/EnvSwap.zip"
+      },
+      {
+	"type": "direct",
+	"filename": "Wafel Installer (ISFSHax)",
+	"url": "https://wiiu.cdn.fortheusers.org/zips/WafelInstaller.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Wii U Account Swap",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/Wii-U-Account-Swap.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "WiiUIdent",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/WiiUIdent.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Save Mii Process Mod",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/SaveMiiProcessMod.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "UTheme",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/UTheme.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Wii U Screenshot Manager",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/WiiUScreenshotManager.zip"
+      },
+      {
+ 	"type": "proxy",
+  	"filename": "NUSspli",
+  	"url": "https://github.com/V10lator/NUSspli/releases/download/v1.159/NUSspli-1.159-Aroma.zip",
+ 	"map": { "NUSspli.wuhb": "wiiu/apps/NUSspli.wuhb" }
+      },
+      {
+        "type": "direct",
+        "filename": "WUDD",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/wudd.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Wii U Reboot",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/WiiUReboot.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Compact Installer (vWii Homebrew)",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/CompatTitleInstaller.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Plugin: Enhanced vWii",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/evWii.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Plugin: Rose Patcher (Tvii Revival)",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/RosePatcher.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Plugin: System Font Replacer",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/SystemFontReplacer.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Plugin: Begone Wiimotes",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/begone-wiimotes.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Plugin: GiveMii Youtube",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/GiveMiiYouTube.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Plugin: StyleMiiU",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/StyleMiiU.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "Plugin: Close/Restart Game",
+        "url": "https://wiiu.cdn.fortheusers.org/zips/CloseRestartGame.zip"
+      }
+    ],
+    "pc": [
+      {
+        "type": "proxy",
+        "filename": "Wii U Downloader",
+        "windows": "https://wiiud.caver1k.net/download/windows/latest",
+        "mac": "https://wiiud.caver1k.net/download/mac/latest",
+        "linux": "https://wiiud.caver1k.net/download/linux/latest"
+      },
+      {
+        "type": "direct",
+        "filename": "guiformat",
+        "windows": "https://content.caver1k.net/Scott/guiformat.exe"
+      },
+      {
+        "type": "proxy",
+        "filename": "UWUVCi",
+        "windows": "https://github.com/stuff-by-3-random-dudes/UWUVCI-AIO-WPF/releases/download/v3.100.1/UWUVCI_INSTALLER.exe"
+      },
+      {
+        "type": "proxy",
+        "filename": "Switch Toolbox(for creating custom themes)",
+        "windows": "https://github.com/KillzXGaming/Switch-Toolbox/releases/download/Final/Toolbox-Latest.zip"
+      }
+    ]
+  }
+}
