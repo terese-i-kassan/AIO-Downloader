@@ -4,7 +4,7 @@
   ],
   "files": [
     "info.json",
-    "manifest.install"
+    "manifest.install",
     "version.json"
   ]
 }
