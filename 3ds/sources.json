@@ -199,7 +199,8 @@
           "MSET9-macOS.command",
           "MSET9-Windows.bat",
           "SafeB9S.bin"
-        ]
+        ],
+	"folder": "MSET9"
       },
       {
         "type": "direct",
@@ -209,17 +210,20 @@
       {
         "type": "proxy",
         "filename": "Custom Install Standalone",
-        "windows": "https://github.com/ihaveamac/custom-install/releases/latest/download/custom-install-standalone.zip"
+        "windows": "https://github.com/ihaveamac/custom-install/releases/latest/download/custom-install-standalone.zip",
+	"folder": "Custom Install Standalone"
       },
       {
 	"type": "proxy",
 	"filename": "Usagi 3DS Theme Editor (Making Custom Themes)",
-	"windows": "https://github.com/usagirei/3DS-Theme-Editor/releases/latest/download/3DS.Theme.Editor.-.v1.0.12.1.zip"
+	"windows": "https://github.com/usagirei/3DS-Theme-Editor/releases/latest/download/3DS.Theme.Editor.-.v1.0.12.1.zip",
+	"folder": "Usagi 3DS Theme Editor"
       },
       {
 	"type": "proxy",
 	"filename": "NSUI (Game Injection)",
-	"windows": "https://archive.org/download/thc-new-super-ultimate-injector-for-3ds/Release_beta28_debug.zip"
+	"windows": "https://archive.org/download/thc-new-super-ultimate-injector-for-3ds/Release_beta28_debug.zip",
+	"folder": "NSUI"
       }
     ]
   }

@@ -138,7 +138,8 @@
         "filename": "Wii U Downloader",
         "windows": "https://wiiud.caver1k.net/download/windows/latest",
         "mac": "https://wiiud.caver1k.net/download/mac/latest",
-        "linux": "https://wiiud.caver1k.net/download/linux/latest"
+        "linux": "https://wiiud.caver1k.net/download/linux/latest",
+	"folder": "Wii U Downloader"
       },
       {
         "type": "direct",
@@ -148,12 +149,14 @@
       {
         "type": "proxy",
         "filename": "UWUVCi",
-        "windows": "https://github.com/stuff-by-3-random-dudes/UWUVCI-AIO-WPF/releases/download/v3.100.1/UWUVCI_INSTALLER.exe"
+        "windows": "https://github.com/stuff-by-3-random-dudes/UWUVCI-AIO-WPF/releases/download/v3.100.1/UWUVCI_INSTALLER.exe",
+	"folder": "UWUVCi"
       },
       {
         "type": "proxy",
         "filename": "Switch Toolbox(for creating custom themes)",
-        "windows": "https://github.com/KillzXGaming/Switch-Toolbox/releases/download/Final/Toolbox-Latest.zip"
+        "windows": "https://github.com/KillzXGaming/Switch-Toolbox/releases/download/Final/Toolbox-Latest.zip",
+	"folder": "Switch Toolbox"
       }
     ]
   }

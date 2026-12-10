@@ -52,9 +52,11 @@
       "path": "switch/Switch_90DNS_tester.nro"
     },
     {
-      "type": "proxy",
-      "filename": "Sigpatches",
-      "url": "https://gbatemp.net/download/sys-patch-sysmodule.40072/download"
+      "type": "github",
+      "filename": "Sig Patches",
+      "repo": "impeeza/sys-patch",
+      "asset": "^sys-patch-v.*\\.zip$",
+      "fallback": "https://github.com/impeeza/sys-patch/releases/download/v1.6.3.0/sys-patch-v1.6.3.0.zip"
     },
     {
       "type": "proxy",

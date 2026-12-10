@@ -5,6 +5,7 @@
   "files": [
     "info.json",
     "manifest.install",
-    "version.json"
+    "version.json",
+    "README.md"
   ]
 }

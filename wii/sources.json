@@ -55,11 +55,11 @@
         "filename": "SaveGame Manager GX",
         "url": "https://hbb1.oscwii.org/api/contents/SaveGame_Manager_GX/SaveGame_Manager_GX.zip"
       },
-	  {
-	    "type": "direct",
-		"filename": "CSM-Installer",
-		"url": "https://hbb1.oscwii.org/api/contents/csm-installer/csm-installer.zip"
-	  },
+      {
+	"type": "direct",
+	"filename": "CSM-Installer",
+	"url": "https://hbb1.oscwii.org/api/contents/csm-installer/csm-installer.zip"
+      },
       {
         "type": "direct",
         "filename": "FTPii",
@@ -102,7 +102,8 @@
         "filename": "Tiny Wii Backup Manager",
         "windows": "https://twbm.caver1k.net/download/windows/latest",
         "linux": "https://twbm.caver1k.net/download/linux/latest",
-        "mac": "https://twbm.caver1k.net/download/mac/latest"
+        "mac": "https://twbm.caver1k.net/download/mac/latest",
+	"folder": "Tiny Wii Backup Manager"
       },
       {
         "type": "direct",
@@ -119,12 +120,14 @@
 	"filename": "WiiLink",
 	"windows": "https://github.com/WiiLink24/WiiLink-Patcher-GUI/releases/download/v1.5.3/WiiLinkPatcherGUI-Windows-onefile-x64.exe",
 	"linux": "https://github.com/WiiLink24/WiiLink-Patcher-GUI/releases/download/v1.5.3/WiiLinkPatcherGUI-Linux-x64.tar.gz",
-	"mac": "https://github.com/WiiLink24/WiiLink-Patcher-GUI/releases/download/v1.5.3/WiiLinkPatcherGUI-macOS-arm64.tar.gz"
+	"mac": "https://github.com/WiiLink24/WiiLink-Patcher-GUI/releases/download/v1.5.3/WiiLinkPatcherGUI-macOS-arm64.tar.gz",
+	"folder": "WiiLink"
       },
       {	
 	"type": "proxy",
 	"filename": "WiiGSC (Custom Game Wads)",
-	"windows": "https://github.com/modmii/WiiGSC/releases/download/1.1/WiiGSC.zip"
+	"windows": "https://github.com/modmii/WiiGSC/releases/download/1.1/WiiGSC.zip",
+	"folder": "WiiGSC"
       }
     ]
   }

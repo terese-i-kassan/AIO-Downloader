@@ -98,7 +98,8 @@
         "filename": "HiyaCFW Helper",
         "windows": "https://github.com/mondul/HiyaCFW-Helper/releases/latest/download/HiyaCFW-Helper-Win.zip",
         "mac": "https://github.com/mondul/HiyaCFW-Helper/releases/latest/download/HiyaCFW-Helper-macOS.zip",
-        "linux": "https://github.com/mondul/HiyaCFW-Helper/releases/latest/download/HiyaCFW-Helper-Python3.zip"
+        "linux": "https://github.com/mondul/HiyaCFW-Helper/releases/latest/download/HiyaCFW-Helper-Python3.zip",
+	"folder": "HiyaCFW Helper"
       }	
     ]
   }
