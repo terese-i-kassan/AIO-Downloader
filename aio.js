@@ -81,18 +81,25 @@ function proxify(url) {
 
 async function resolveSource(item) {
   if (item.type === "github") {
+    // "asset" and "fallback" may be a single value, or an object keyed by OS
+    // ({ "windows": ..., "mac": ..., "linux": ... }) for PC tools whose release
+    // files differ per platform.
+    const pick = v => (v && typeof v === "object") ? v[selectedExtras.os] : v;
+    const pattern = pick(item.asset);
+    const fallback = pick(item.fallback);
     try {
+      if (!pattern) throw new Error(`no asset pattern for "${selectedExtras.os}"`);
       const res = await fetch(`https://api.github.com/repos/${item.repo}/releases/latest`);
       if (!res.ok) throw new Error(`GitHub API ${res.status}`);
       const release = await res.json();
-      const re = new RegExp(item.asset);
+      const re = new RegExp(pattern);
       const asset = (release.assets || []).find(a => re.test(a.name));
-      if (!asset) throw new Error(`no asset matching ${item.asset}`);
+      if (!asset) throw new Error(`no asset matching ${pattern}`);
       return { rawUrl: asset.browser_download_url, downloadUrl: proxify(asset.browser_download_url) };
     } catch (err) {
-      if (!item.fallback) throw err;
+      if (!fallback) throw err;
       log(`  Could not look up latest ${item.repo} (${err.message}), using pinned version.`);
-      return { rawUrl: item.fallback, downloadUrl: proxify(item.fallback) };
+      return { rawUrl: fallback, downloadUrl: proxify(fallback) };
     }
   }
 

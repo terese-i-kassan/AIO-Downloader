@@ -1,6 +1,6 @@
 {
-  "bundleName": "Wii Modding Bundle",
-  "extrasName": "Wii Extras Bundle",
+  "bundleName": "vWii Modding Bundle",
+  "extrasName": "vWii Extras Bundle",
   "sources": [
     {
       "type": "direct",
@@ -19,18 +19,28 @@
     },
     {
       "type": "direct",
+      "url": "https://wiiu.cdn.fortheusers.org/zips/CompatTitleInstaller.zip",
+      "filename": "vWii Compat Installer"
+    },
+    {
+      "type": "direct",
       "url": "https://hbb1.oscwii.org/api/contents/Nintendont/Nintendont.zip",
       "filename": "Nintendont"
     },
     {
       "type": "direct",
-      "url": "https://content.caver1k.net/Scott/forwarders/ulgx_wii.zip",
-      "filename": "USB Loader GX Forwarder"
+      "url": "https://content.caver1k.net/Scott/forwarders/ulgx_vwii.zip",
+      "filename": "USB Loader GX Forwarder vWii"
     },
     {
       "type": "direct",
-      "url": "https://content.caver1k.net/Scott/cIOS/wii.zip",
-      "filename": "d2x cIOS v11 beta3 wads"
+      "url": "https://content.caver1k.net/Scott/cIOS/vwii.zip",
+      "filename": "d2x cIOS v11 beta3 vWii wads"
+    },
+    {
+      "type": "direct",
+      "url": "https://hbb1.oscwii.org/api/contents/Patched_IOS80_Installer_for_vWii/Patched_IOS80_Installer_for_vWii.zip",
+      "filename": "Patched IOS80 Installer"
     },
     {
       "type": "direct",
@@ -43,12 +53,12 @@
       "filename": "Load Priiloader"
     }
   ],
-    "extras": {
+  "extras": {
     "homebrew": [
       {
         "type": "direct",
-        "filename": "CleanRip",
-        "url": "https://hbb1.oscwii.org/api/contents/CleanRip/CleanRip.zip"
+        "filename": "System Channel Restorer",
+        "url": "https://hbb1.oscwii.org/api/contents/system-channel-restorer/system-channel-restorer.zip"
       },
       {
         "type": "direct",
@@ -72,21 +82,6 @@
       },
       {
         "type": "direct",
-        "filename": "WiiLink Mail Patcher",
-        "url": "https://hbb1.oscwii.org/api/contents/Mail-Patcher/Mail-Patcher.zip"
-      },
-      {
-        "type": "direct",
-        "filename": "AnyGlobe Changer",
-        "url": "https://hbb1.oscwii.org/api/contents/AnyGlobe_Changer/AnyGlobe_Changer.zip"
-      },
-      {
-        "type": "direct",
-        "filename": "GameCube Memory Card Manager(GCMM)",
-        "url": "https://hbb1.oscwii.org/api/contents/gcmm/gcmm.zip"
-      },
-      {
-        "type": "direct",
         "filename": "SysCheck ModMii Edition",
         "url": "https://hbb1.oscwii.org/api/contents/SysCheckME/SysCheckME.zip"
       },
@@ -98,22 +93,28 @@
     ],
     "pc": [
       {
-        "type": "proxy",
-        "filename": "Tiny Wii Backup Manager",
-        "windows": "https://twbm.caver1k.net/download/windows/latest",
-        "linux": "https://twbm.caver1k.net/download/linux/latest",
-        "mac": "https://twbm.caver1k.net/download/mac/latest",
-	"folder": "Tiny Wii Backup Manager"
+  	"type": "github",
+	"filename": "Tiny Wii Backup Manager",
+	"repo": "mq1/TinyWiiBackupManager",
+  	"asset": {
+    	  "windows": "^TinyWiiBackupManager-v[\\d.]+-windows-x64\\.exe$",
+          "mac":     "^TinyWiiBackupManager-v[\\d.]+-macos-universal\\.dmg$",
+  	  "linux":   "^TinyWiiBackupManager-v[\\d.]+-linux-x86_64\\.AppImage$"
+	 },
+ 	 "fallback": {
+	    "windows": "https://github.com/mq1/TinyWiiBackupManager/releases/download/v6.3.0/TinyWiiBackupManager-v6.3.0-windows-x64.exe",
+	    "mac": "https://github.com/mq1/TinyWiiBackupManager/releases/download/v6.3.0/TinyWiiBackupManager-v6.3.0-macos-universal.dmg",
+	    "linux": "https://github.com/mq1/TinyWiiBackupManager/releases/download/v6.3.0/TinyWiiBackupManager-v6.3.0-linux-x86_64.AppImage"
+	  },
+	  "windows": "https://github.com/mq1/TinyWiiBackupManager/releases/latest",
+	  "mac": "https://github.com/mq1/TinyWiiBackupManager/releases/latest",
+	  "linux": "https://github.com/mq1/TinyWiiBackupManager/releases/latest",
+  	 "folder": "Tiny Wii Backup Manager"
       },
       {
         "type": "direct",
         "filename": "guiformat",
         "windows": "https://content.caver1k.net/Scott/guiformat.exe"
-      },
-      {
-        "type": "proxy",
-        "filename": "CleanRip ISO dump to RVZ(batch script)",
-        "windows": "https://github.com/Caver1K/Split-ISO2RVZ/releases/download/1.1.1/Split_ISO2RVZ-NKit.bat"
       },
       {
 	"type": "proxy",

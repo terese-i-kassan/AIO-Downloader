@@ -93,12 +93,23 @@
     ],
     "pc": [
       {
-        "type": "proxy",
-        "filename": "Tiny Wii Backup Manager",
-        "windows": "https://twbm.caver1k.net/download/windows/latest",
-        "linux": "https://twbm.caver1k.net/download/linux/latest",
-        "mac": "https://twbm.caver1k.net/download/mac/latest",
-	"folder": "Tiny Wii Backup Manager"
+  	"type": "github",
+	"filename": "Tiny Wii Backup Manager",
+	"repo": "mq1/TinyWiiBackupManager",
+  	"asset": {
+    	  "windows": "^TinyWiiBackupManager-v[\\d.]+-windows-x64\\.exe$",
+          "mac":     "^TinyWiiBackupManager-v[\\d.]+-macos-universal\\.dmg$",
+  	  "linux":   "^TinyWiiBackupManager-v[\\d.]+-linux-x86_64\\.AppImage$"
+	 },
+ 	 "fallback": {
+	    "windows": "https://github.com/mq1/TinyWiiBackupManager/releases/download/v6.3.0/TinyWiiBackupManager-v6.3.0-windows-x64.exe",
+	    "mac": "https://github.com/mq1/TinyWiiBackupManager/releases/download/v6.3.0/TinyWiiBackupManager-v6.3.0-macos-universal.dmg",
+	    "linux": "https://github.com/mq1/TinyWiiBackupManager/releases/download/v6.3.0/TinyWiiBackupManager-v6.3.0-linux-x86_64.AppImage"
+	  },
+	  "windows": "https://github.com/mq1/TinyWiiBackupManager/releases/latest",
+	  "mac": "https://github.com/mq1/TinyWiiBackupManager/releases/latest",
+	  "linux": "https://github.com/mq1/TinyWiiBackupManager/releases/latest",
+  	 "folder": "Tiny Wii Backup Manager"
       },
       {
         "type": "direct",
