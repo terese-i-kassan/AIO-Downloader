@@ -2,6 +2,11 @@
   "bundleName": "vWii Modding Bundle",
   "extrasName": "vWii Extras Bundle",
   "sources": [
+	{
+      "type": "proxy",
+      "url": "https://github.com/ioncodes/wii-exploits/releases/download/latest/contentbomb.zip",
+      "filename": "Content Bomb"
+    },
     {
       "type": "direct",
       "url": "https://hbb1.oscwii.org/api/contents/usbloader_gx/usbloader_gx.zip",
