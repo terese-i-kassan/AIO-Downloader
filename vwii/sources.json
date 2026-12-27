@@ -2,7 +2,7 @@
   "bundleName": "vWii Modding Bundle",
   "extrasName": "vWii Extras Bundle",
   "sources": [
-	{
+    {
       "type": "proxy",
       "url": "https://github.com/ioncodes/wii-exploits/releases/download/latest/contentbomb.zip",
       "filename": "Content Bomb"
@@ -64,6 +64,11 @@
         "type": "direct",
         "filename": "System Channel Restorer",
         "url": "https://hbb1.oscwii.org/api/contents/system-channel-restorer/system-channel-restorer.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "CleanRip",
+        "url": "https://hbb1.oscwii.org/api/contents/CleanRip/CleanRip.zip"
       },
       {
         "type": "direct",

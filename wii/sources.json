@@ -1,8 +1,8 @@
 {
-  "bundleName": "vWii Modding Bundle",
-  "extrasName": "vWii Extras Bundle",
+  "bundleName": "Wii Modding Bundle",
+  "extrasName": "Wii Extras Bundle",
   "sources": [
-	{
+    {
       "type": "proxy",
       "url": "https://github.com/ioncodes/wii-exploits/releases/download/latest/contentbomb.zip",
       "filename": "Content Bomb"
@@ -24,28 +24,13 @@
     },
     {
       "type": "direct",
-      "url": "https://wiiu.cdn.fortheusers.org/zips/CompatTitleInstaller.zip",
-      "filename": "vWii Compat Installer"
-    },
-    {
-      "type": "direct",
       "url": "https://hbb1.oscwii.org/api/contents/Nintendont/Nintendont.zip",
       "filename": "Nintendont"
     },
     {
       "type": "direct",
-      "url": "https://content.caver1k.net/Scott/forwarders/ulgx_vwii.zip",
-      "filename": "USB Loader GX Forwarder vWii"
-    },
-    {
-      "type": "direct",
-      "url": "https://content.caver1k.net/Scott/cIOS/vwii.zip",
-      "filename": "d2x cIOS v11 beta3 vWii wads"
-    },
-    {
-      "type": "direct",
-      "url": "https://hbb1.oscwii.org/api/contents/Patched_IOS80_Installer_for_vWii/Patched_IOS80_Installer_for_vWii.zip",
-      "filename": "Patched IOS80 Installer"
+      "url": "https://content.caver1k.net/Scott/cIOS/wii.zip",
+      "filename": "d2x cIOS v11 beta3 Wii wads"
     },
     {
       "type": "direct",
@@ -67,6 +52,11 @@
       },
       {
         "type": "direct",
+        "filename": "CleanRip",
+        "url": "https://hbb1.oscwii.org/api/contents/CleanRip/CleanRip.zip"
+      },
+      {
+        "type": "direct",
         "filename": "SaveGame Manager GX",
         "url": "https://hbb1.oscwii.org/api/contents/SaveGame_Manager_GX/SaveGame_Manager_GX.zip"
       },
@@ -79,6 +69,21 @@
         "type": "direct",
         "filename": "FTPii",
         "url": "https://hbb1.oscwii.org/api/contents/FTPii/FTPii.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "WiiLink Mail Patcher",
+        "url": "https://hbb1.oscwii.org/api/contents/Mail-Patcher/Mail-Patcher.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "AnyGlobe Changer",
+        "url": "https://hbb1.oscwii.org/api/contents/AnyGlobe_Changer/AnyGlobe_Changer.zip"
+      },
+      {
+        "type": "direct",
+        "filename": "GameCube Memory Card Manager",
+        "url": "https://hbb1.oscwii.org/api/contents/gcmm/gcmm.zip"
       },
       {
 	"type": "direct",
@@ -134,6 +139,11 @@
 	"filename": "WiiGSC (Custom Game Wads)",
 	"windows": "https://github.com/modmii/WiiGSC/releases/download/1.1/WiiGSC.zip",
 	"folder": "WiiGSC"
+      },
+      {
+        "type": "proxy",
+        "filename": "CleanRip ISO dump to RVZ(batch script)",
+        "windows": "https://github.com/Caver1K/Split-ISO2RVZ/releases/download/1.1.1/Split_ISO2RVZ-NKit.bat"
       }
     ]
   }
